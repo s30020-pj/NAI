@@ -36,7 +36,8 @@ def main():
         [
             tf.keras.layers.Input(shape=(features.shape[1],)),
             normalizer,
-            tf.keras.layers.Dense(16, activation="relu"),
+            tf.keras.layers.Dense(14, activation="relu"),
+            tf.keras.layers.Dense(6, activation="relu"),
             tf.keras.layers.Dense(3, activation="softmax"),
         ]
     )
