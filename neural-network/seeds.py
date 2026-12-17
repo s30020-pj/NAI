@@ -18,8 +18,41 @@ import numpy as np
 import tensorflow as tf
 
 
+def print_confusion_matrix(actual_labels, predicted_labels, class_names):
+    """Create and print a labeled confusion matrix for classification results.
+
+    Rows represent actual classes, and columns represent predicted classes.
+    """
+    matrix = tf.math.confusion_matrix(
+        actual_labels,
+        predicted_labels,
+        num_classes=len(class_names),
+    ).numpy()
+    label_width = max(
+        len("Actual / Predicted"),
+        max(len(name) for name in class_names),
+    )
+    cell_width = max(
+        8,
+        max(len(name) for name in class_names),
+        max(len(str(int(value))) for value in matrix.flat),
+    )
+
+    header = (
+        f"{'Actual / Predicted':<{label_width}} | "
+        + " | ".join(f"{name:>{cell_width}}" for name in class_names)
+    )
+    print("\nConfusion matrix (rows = actual, columns = predicted):")
+    print(header)
+    print("-" * len(header))
+
+    for name, row in zip(class_names, matrix):
+        counts = " | ".join(f"{int(value):>{cell_width}}" for value in row)
+        print(f"{name:<{label_width}} | {counts}")
+
+
 def main():
-    """Load seed data, train the neural network, and print evaluation results."""
+    """Train the classifier and print its accuracy and confusion matrix."""
     data = np.loadtxt(Path(__file__).with_name("seeds_dataset.txt"))
     features = data[:, :7].astype(np.float32)
     labels = data[:, 7].astype(np.int32) - 1
@@ -65,8 +98,15 @@ def main():
     print(f"Test accuracy: {accuracy:.2%}")
 
     varieties = ("Kama", "Rosa", "Canadian")
-    predictions = model.predict(features[test_indices[:5]], verbose=0).argmax(axis=1)
-    for prediction in predictions:
+    actual_labels = labels[test_indices]
+    predictions = model.predict(features[test_indices], verbose=0).argmax(axis=1)
+    print_confusion_matrix(
+        actual_labels,
+        predictions,
+        varieties,
+    )
+
+    for prediction in predictions[:5]:
         print(f"Predicted seed variety: {varieties[prediction]}")
 
 
