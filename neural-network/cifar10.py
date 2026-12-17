@@ -2,6 +2,14 @@
 
 The CIFAR-10 archive is loaded from the file next to this script, then a small
 TensorFlow model is trained and used to classify five test images.
+
+To start this program create venv with python 3.11 using this command:
+py -3.11 -m venv .venv
+Then install dependencies using this command:
+pip install -r requirements.txt
+After the dependencies are installed you should be able to run the program
+
+Nikifor Koseda, Mateusz Aftanas
 """
 
 import pickle

@@ -2,6 +2,14 @@
 
 The script reads the local seeds dataset, splits it into training and test sets,
 and reports the test accuracy and predictions for several held-out samples.
+
+To start this program create venv with python 3.11 using this command:
+py -3.11 -m venv .venv
+Then install dependencies using this command:
+pip install -r requirements.txt
+After the dependencies are installed you should be able to run the program
+
+Nikifor Koseda, Mateusz Aftanas
 """
 
 from pathlib import Path

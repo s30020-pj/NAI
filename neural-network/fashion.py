@@ -2,6 +2,14 @@
 
 The script normalizes the images, trains a small TensorFlow classifier, and
 prints test accuracy plus predictions for five held-out images.
+
+To start this program create venv with python 3.11 using this command:
+py -3.11 -m venv .venv
+Then install dependencies using this command:
+pip install -r requirements.txt
+After the dependencies are installed you should be able to run the program
+
+Nikifor Koseda, Mateusz Aftanas
 """
 
 import tensorflow as tf
