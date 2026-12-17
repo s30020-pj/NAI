@@ -27,7 +27,17 @@ from sklearn.metrics import accuracy_score, classification_report, ConfusionMatr
 
 # Compare the same parameters on the same validation folds.
 def choose_model(models, X_train, y_train, cv):
-    """Select the model with the highest mean validation accuracy."""
+    """Select and fit the model with the highest mean validation accuracy.
+
+    Parameters:
+        models (dict): Named classifier candidates.
+        X_train (array-like): Training feature data.
+        y_train (array-like): Training class labels.
+        cv (object): Cross-validation splitter.
+
+    Returns:
+        tuple: The selected model name and fitted classifier.
+    """
     best_score = -1
     for name, model in models.items():
         scores = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy")

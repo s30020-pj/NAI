@@ -1,3 +1,9 @@
+"""Train and evaluate a neural network that classifies wheat seed varieties.
+
+The script reads the local seeds dataset, splits it into training and test sets,
+and reports the test accuracy and predictions for several held-out samples.
+"""
+
 from pathlib import Path
 
 import numpy as np
@@ -5,6 +11,7 @@ import tensorflow as tf
 
 
 def main():
+    """Load seed data, train the neural network, and print evaluation results."""
     data = np.loadtxt(Path(__file__).with_name("seeds_dataset.txt"))
     features = data[:, :7].astype(np.float32)
     labels = data[:, 7].astype(np.int32) - 1

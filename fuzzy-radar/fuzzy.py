@@ -1,5 +1,8 @@
 """
-Simplified threat assessment using the Sugeno fuzzy inference method with three input parameters
+Simplified threat assessment using the Sugeno fuzzy inference method.
+
+The module converts distance, speed, and approach angle into a normalized
+threat score and a human-readable threat category.
 """
 
 def calc_threat_score(distance_km, speed_mps, angle_degrees):

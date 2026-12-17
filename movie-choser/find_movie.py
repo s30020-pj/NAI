@@ -262,6 +262,7 @@ else:
 
     # Function that collects ratings for movies the user hasn't rated
     def collect_ratings(other_users):
+        """Collect ratings for movies that the selected user has not rated."""
         movie_ratings = {}
 
         for other_user in other_users:
@@ -275,6 +276,7 @@ else:
 
     # Function that returns the score of a movie for sorting
     def get_movie_score(movie_and_score):
+        """Return the average rating used to sort a movie recommendation."""
         _movie, score = movie_and_score
         return score
     

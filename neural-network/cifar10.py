@@ -1,3 +1,9 @@
+"""Train and evaluate a convolutional neural network on the CIFAR-10 dataset.
+
+The CIFAR-10 archive is loaded from the file next to this script, then a small
+TensorFlow model is trained and used to classify five test images.
+"""
+
 import pickle
 import tarfile
 from pathlib import Path
@@ -21,6 +27,15 @@ CLASS_NAMES = (
 
 
 def load_batch(archive, batch_name):
+    """Load one CIFAR-10 batch from an open TAR archive.
+
+    Parameters:
+        archive (tarfile.TarFile): Open CIFAR-10 archive.
+        batch_name (str): Name of the batch stored inside the archive.
+
+    Returns:
+        tuple: NumPy arrays containing images and integer labels.
+    """
     member = archive.extractfile(f"cifar-10-batches-py/{batch_name}")
     if member is None:
         raise FileNotFoundError(f"{batch_name} is missing from the CIFAR-10 archive")
@@ -35,6 +50,7 @@ def load_batch(archive, batch_name):
 
 
 def main():
+    """Load CIFAR-10 data, train the model, and print evaluation results."""
     archive_path = Path(__file__).with_name("cifar-10-python.tar.gz")
     with tarfile.open(archive_path, "r:gz") as archive:
         training_batches = [load_batch(archive, f"data_batch_{i}") for i in range(1, 6)]

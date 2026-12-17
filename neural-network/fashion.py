@@ -1,3 +1,9 @@
+"""Train and evaluate a neural network on the Fashion MNIST dataset.
+
+The script normalizes the images, trains a small TensorFlow classifier, and
+prints test accuracy plus predictions for five held-out images.
+"""
+
 import tensorflow as tf
 
 
@@ -16,6 +22,7 @@ CLASS_NAMES = (
 
 
 def main():
+    """Load Fashion MNIST, train the model, and print evaluation results."""
     (train_images, train_labels), (test_images, test_labels) = (
         tf.keras.datasets.fashion_mnist.load_data()
     )
